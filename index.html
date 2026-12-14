@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f66d1" />
+  <title>Session 4 — Calma | Un espacio seguro</title>
+  <style>
+    :root {
+      --blue-950: #092e66;
+      --blue-800: #1557a6;
+      --blue-600: #2578d4;
+      --blue-200: #bedaf7;
+      --blue-100: #eaf3ff;
+      --white: #ffffff;
+      --ink: #102a4c;
+      --muted: #5d7289;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 20px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: var(--blue-600); display: grid; place-items: center; color: white; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-weight: 700; }
+    .nav-links a:last-child { background: var(--blue-100); color: var(--blue-800); padding: 12px 18px; border-radius: 999px; }
+
+    .hero {
+      min-height: 470px;
+      background: linear-gradient(135deg, #edf5ff 0%, #dfeeff 100%);
+      border-radius: 0 0 48px 48px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-inner { max-width: 1180px; width: 100%; margin: auto; padding: 64px 24px 72px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 32px; }
+    .eyebrow { color: var(--blue-800); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+    h1 { margin: 12px 0 18px; max-width: 620px; font-size: clamp(44px, 6vw, 74px); line-height: .98; letter-spacing: -.055em; color: var(--blue-950); }
+    .hero p { max-width: 530px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; }
+    .btn { border: 0; border-radius: 999px; padding: 15px 22px; font-weight: 800; cursor: pointer; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background: var(--blue-600); color: white; box-shadow: 0 10px 24px rgba(37,120,212,.24); }
+    .btn-secondary { background: white; color: var(--blue-800); }
+
+    .breathing-art { height: 320px; display: grid; place-items: center; position: relative; }
+    .orb { width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #86baf0, #4b91df 68%, #2d73c4); box-shadow: 0 30px 70px rgba(37,120,212,.26); display: grid; place-items: center; color: white; position: relative; }
+    .orb::before, .orb::after { content: ""; position: absolute; border: 2px solid rgba(255,255,255,.7); border-radius: 50%; }
+    .orb::before { width: 280px; height: 280px; }
+    .orb::after { width: 320px; height: 320px; opacity: .38; }
+    .orb span { z-index: 1; font-size: 15px; font-weight: 800; }
+
+    main { max-width: 1180px; margin: auto; padding: 86px 24px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 28px; }
+    .section-heading h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.04em; margin: 5px 0 0; color: var(--blue-950); }
+
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { border: 1px solid #deEaff; border-radius: 24px; background: white; padding: 28px; }
+    .card h3 { margin: 0 0 8px; font-size: 22px; }
+    .card p { color: var(--muted); line-height: 1.55; }
+
+    .mood-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 20px; }
+    .mood { border: 1px solid #dbe8f7; background: #f8fbff; border-radius: 16px; height: 82px; cursor: pointer; font-size: 28px; transition: .2s ease; }
+    .mood span { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .mood:hover, .mood.active { transform: translateY(-3px); border-color: var(--blue-600); background: var(--blue-100); }
+    .check-result { min-height: 24px; margin: 16px 0 0; color: var(--blue-800); font-weight: 800; }
+
+    .exercise-card { background: var(--blue-950); color: white; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; }
+    .exercise-card p { color: #c7daef; }
+    .exercise-row { display: flex; align-items: center; justify-content: space-between; }
+    .timer { font-size: 54px; font-weight: 800; letter-spacing: -.05em; }
+    .circle-btn { width: 54px; height: 54px; border: 0; border-radius: 50%; background: white; color: var(--blue-800); cursor: pointer; font-size: 20px; }
+
+    .resources { padding-top: 84px; }
+    .resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .resource { text-decoration: none; color: inherit; border: 1px solid #e1eafb; border-radius: 20px; padding: 22px; transition: .2s; }
+    .resource:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(21,87,166,.10); }
+    .resource-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--blue-100); display: grid; place-items: center; }
+    .resource h3 { margin: 18px 0 7px; }
+    .resource p { color: var(--muted); margin: 0; line-height: 1.5; font-size: 14px; }
+
+    .help-banner { margin-top: 70px; background: #edf5ff; border-radius: 24px; padding: 26px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .help-banner p { margin: 5px 0 0; color: var(--muted); }
+
+    footer { border-top: 1px solid #edf1f7; padding: 26px 24px 40px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    @media (max-width: 780px) {
+      .nav-links a:not(:last-child) { display: none; }
+      .hero { border-radius: 0 0 28px 28px; }
+      .hero-inner { grid-template-columns: 1fr; padding-top: 42px; }
+      .breathing-art { height: 250px; }
+      .orb { width: 170px; height: 170px; }
+      .orb::before { width: 205px; height: 205px; }
+      .orb::after { width: 240px; height: 240px; }
+      .check-grid, .resource-grid { grid-template-columns: 1fr; }
+      main { padding-top: 58px; }
+      .section-heading { align-items: start; }
+      .help-banner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">☁</span> Calma <span style="font-size:12px;color:#2578d4;background:#eaf3ff;padding:6px 10px;border-radius:999px;">Session 4</span></a>
+      <div class="nav-links">
+        <a href="#check-in">Chequearme</a>
+        <a href="#ejercicio">Respirar</a>
+        <a href="#recursos">Ayuda</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Estás a salvo aquí</div>
+        <h1>Haz una pausa. Respira.</h1>
+        <p>Un espacio tranquilo para darte un momento, ponerle nombre a lo que sientes y sentirte un poco más ligero.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#check-in">¿Cómo estás ahora? <span>→</span></a>
+          <a class="btn btn-secondary" href="#ejercicio">Solo necesito respirar</a>
+        </div>
+      </div>
+      <div class="breathing-art" aria-hidden="true">
+        <div class="orb"><span>Inhala despacio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="check-in">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Chequeo rápido</div>
+          <h2>¿Cómo te sientes?</h2>
+        </div>
+      </div>
+      <div class="check-grid">
+        <article class="card">
+          <h3>Elige lo que se acerca más</h3>
+          <p>No hay respuestas buenas o malas. Solo tú ahora mismo.</p>
+          <div class="mood-options" role="group" aria-label="Elige cómo te sientes">
+            <button class="mood" data-mood="muy mal" data-message="Siento mucho que estés pasando por esto. Respira despacio; no tienes que resolverlo todo ahora.">😞<span>Muy mal</span></button>
+            <button class="mood" data-mood="mal" data-message="Gracias por decirlo. Prueba aflojar los hombros y tomar una respiración profunda.">😕<span>Mal</span></button>
+            <button class="mood" data-mood="regular" data-message="Lo tienes. A veces regular también cuenta; puedes estar aquí sin presión.">😐<span>Regular</span></button>
+            <button class="mood" data-mood="bien" data-message="Qué bueno que tienes algo de espacio para respirar. Quédate con esa sensación.">🙂<span>Bien</span></button>
+            <button class="mood" data-mood="muy bien" data-message="Me alegra que te sientas así. Puedes guardar este momento y volver cuando lo necesites.">😊<span>Muy bien</span></button>
+          </div>
+          <p class="check-result" aria-live="polite"></p>
+        </article>
+
+        <article class="card exercise-card" id="ejercicio">
+          <div>
+            <div class="eyebrow" style="color:#8ebcf2">Ejercicio de 2 minutos</div>
+            <h3>Respiración tranquila</h3>
+            <p>Inhala 4 segundos. Sostén 2. Exhala 6.</p>
+          </div>
+          <div class="exercise-row">
+            <div class="timer" id="timer">2:00</div>
+            <button class="circle-btn" id="startBreathing" aria-label="Iniciar ejercicio">▶</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="resources" id="recursos">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Sigue a tu ritmo</div>
+          <h2>Consejos y apoyo confiable</h2>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <a class="resource" href="https://www.savethechildren.org.mx/" target="_blank" rel="noopener">
+          <div class="resource-icon">🧭</div>
+          <h3>Ideas para el día a día</h3>
+          <p>Consejos sencillos para dormir mejor, manejar el estrés y pedir ayuda.</p>
+        </a>
+        <a class="resource" href="https://www.healthychildren.org/" target="_blank" rel="noopener">
+          <div class="resource-icon">💬</div>
+          <h3>Hablar con alguien</h3>
+          <p>Cómo empezar una conversación con una persona adulta de confianza.</p>
+        </a>
+        <a class="resource" href="https://findahelpline.com/countries/mx" target="_blank" rel="noopener">
+          <div class="resource-icon">☎</div>
+          <h3>Encontrar una línea de ayuda</h3>
+          <p>Encuentra servicios de apoyo gratuitos y confidenciales en tu país.</p>
+        </a>
+      </div>
+
+      <div class="help-banner">
+        <div>
+          <strong>¿Te sientes en peligro ahora?</strong>
+          <p>Si puedes, ve a un lugar seguro y habla de inmediato con una persona adulta de confianza.</p>
+        </div>
+        <a class="btn btn-primary" href="tel:911">Llamar a emergencias</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Calma es un apoyo inicial, no sustituye atención profesional. Tu seguridad importa.</footer>
+
+  <script>
+    const moods = document.querySelectorAll('.mood');
+    const result = document.querySelector('.check-result');
+
+    moods.forEach((button) => {
+      button.addEventListener('click', () => {
+        moods.forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
+        result.textContent = button.dataset.message;
+      });
+    });
+
+    const timer = document.getElementById('timer');
+    const startButton = document.getElementById('startBreathing');
+    let intervalId = null;
+
+    startButton.addEventListener('click', () => {
+      if (intervalId) return;
+      let remaining = timer.textContent === 'Listo' ? 120 : (Number(timer.textContent.split(':')[0]) * 60 + Number(timer.textContent.split(':')[1]));
+      if (remaining === 0) remaining = 120;
+      timer.textContent = '2:00';
+      startButton.textContent = '●';
+
+      intervalId = setInterval(() => {
+        remaining -= 1;
+        const minutes = Math.floor(remaining / 60);
+        const seconds = remaining % 60;
+        timer.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+        if (remaining <= 0) {
+          clearInterval(intervalId);
+          intervalId = null;
+          timer.textContent = 'Listo';
+          startButton.textContent = '↻';
+          startButton.setAttribute('aria-label', 'Repetir ejercicio');
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
